@@ -180,9 +180,7 @@ async function checkConnection() {
 }
 
 
-// 7. HIDDEN ADMIN ACTIVATION
-
-// Five clicks on the ECLIPSE logo within 1.8 seconds.
+// 7. INTERNAL DIAGNOSTIC ACTIVATION
 
 let logoClicks = 0;
 let logoTimer = null;
@@ -196,14 +194,11 @@ document.getElementById("eclipse-logo")
 
         logoTimer = setTimeout(() => {
             logoClicks = 0;
-        }, 1800);
+        }, 1200);
 
-        if (logoClicks >= 5) {
-
+        if (logoClicks >= 7) {
             logoClicks = 0;
-
             openAdminLogin();
-
         }
 
     });
@@ -211,7 +206,7 @@ document.getElementById("eclipse-logo")
 
 // 8. LOGIN MODAL
 
-function openAdminLogin() {
+function openDiagnosticsLogin() {
 
     loginOverlay.classList.remove("hidden");
 
@@ -239,7 +234,7 @@ loginOverlay.addEventListener("click", event => {
 });
 
 
-// 9. ADMIN AUTHENTICATION
+// 9. NETWORK AUTHENTICATION
 
 document.getElementById("admin-login-form")
     .addEventListener("submit", async event => {
@@ -287,7 +282,7 @@ document.getElementById("admin-login-form")
 
                 await supabaseClient.auth.signOut();
 
-                throw new Error("Administrator access denied.");
+                throw new Error("NETWORK AUTHENTICATION FAILED.");
 
             }
 
@@ -300,12 +295,12 @@ document.getElementById("admin-login-form")
             console.error("Admin login failed:", error);
 
             errorDisplay.textContent =
-                "Authentication failed or administrator access denied.";
+                "System authentication failed or network authentication denied.";
 
         } finally {
 
             loginButton.disabled = false;
-            loginButton.textContent = "AUTHENTICATE";
+            loginButton.textContent = "CONTINUE";
 
         }
 
