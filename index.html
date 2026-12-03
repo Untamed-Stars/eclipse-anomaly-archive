@@ -1,1 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <meta name="theme-color" content="#0c0c0c">
+    <meta name="description" content="ECLIPSE - Anomaly Archive. A cosmic anomaly research and collection system.">
+
+    <title>ECLIPSE | Anomaly Archive</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- APPLICATION -->
+    <div id="application">
+
+        <!-- TOP NAVIGATION -->
+        <header id="topbar">
+
+            <div class="brand">
+                <div class="brand-symbol">E</div>
+
+                <div class="brand-text">
+                    <span class="brand-name">ECLIPSE</span>
+                    <span class="brand-subtitle">ANOMALY ARCHIVE</span>
+                </div>
+            </div>
+
+            <nav id="main-navigation">
+                <button class="nav-button active" data-page="dashboard">
+                    Overview
+                </button>
+
+                <button class="nav-button" data-page="archive">
+                    Archive
+                </button>
+
+                <button class="nav-button" data-page="upgrades">
+                    Research
+                </button>
+
+                <button class="nav-button" data-page="statistics">
+                    Statistics
+                </button>
+            </nav>
+
+            <div class="system-indicator">
+                <span class="status-dot"></span>
+                <span>SYSTEM ONLINE</span>
+            </div>
+
+        </header>
+
+
+        <!-- MAIN CONTENT -->
+        <main id="main-content">
+
+
+            <!-- ============================== -->
+            <!-- DASHBOARD                      -->
+            <!-- ============================== -->
+
+            <section class="page active" id="page-dashboard">
+
+                <div class="page-heading">
+                    <div>
+                        <span class="eyebrow">RESEARCH DIVISION / 01</span>
+                        <h1>Research Overview</h1>
+                        <p>Monitor cosmic activity and investigate unidentified phenomena.</p>
+                    </div>
+
+                    <div class="research-status">
+                        <span class="status-dot"></span>
+                        <span>OBSERVATORY ACTIVE</span>
+                    </div>
+                </div>
+
+
+                <!-- RESOURCE DISPLAY -->
+                <div id="resource-grid">
+
+                    <article class="resource-card">
+                        <span class="resource-label">RESEARCH DATA</span>
+                        <span class="resource-value" id="research-data">0</span>
+                        <span class="resource-description">Available research credits</span>
+                    </article>
+
+                    <article class="resource-card">
+                        <span class="resource-label">TOTAL DISCOVERIES</span>
+                        <span class="resource-value" id="total-discoveries">0</span>
+                        <span class="resource-description">Archived anomalies</span>
+                    </article>
+
+                    <article class="resource-card">
+                        <span class="resource-label">LUCK INDEX</span>
+                        <span class="resource-value" id="luck-index">1.00x</span>
+                        <span class="resource-description">Discovery probability modifier</span>
+                    </article>
+
+                    <article class="resource-card">
+                        <span class="resource-label">SCAN ENERGY</span>
+                        <span class="resource-value" id="scan-energy">100 / 100</span>
+                        <div class="resource-progress">
+                            <div id="scan-energy-bar"></div>
+                        </div>
+                    </article>
+
+                </div>
+
+
+                <!-- PRIMARY RESEARCH AREA -->
+                <div id="research-layout">
+
+                    <section class="panel scanner-panel">
+
+                        <div class="panel-heading">
+                            <div>
+                                <span class="eyebrow">DEEP SPACE MONITORING</span>
+                                <h2>Anomaly Scanner</h2>
+                            </div>
+
+                            <span class="panel-tag">SCANNER 01</span>
+                        </div>
+
+                        <div id="scanner-display">
+
+                            <div class="scanner-grid"></div>
+
+                            <div class="scanner-rings">
+                                <div class="scanner-ring ring-outer"></div>
+                                <div class="scanner-ring ring-middle"></div>
+                                <div class="scanner-ring ring-inner"></div>
+                            </div>
+
+                            <div class="scanner-center">
+                                <span class="scanner-crosshair">+</span>
+                            </div>
+
+                            <div class="scanner-coordinates">
+                                <span>SECTOR: UNKNOWN</span>
+                                <span>RANGE: DEEP SPACE</span>
+                            </div>
+
+                            <div class="scanner-status" id="scanner-status">
+                                AWAITING SCAN
+                            </div>
+
+                        </div>
+
+                        <div class="scanner-controls">
+
+                            <button id="scan-button" class="primary-button">
+                                <span class="button-icon">⌕</span>
+                                INITIATE SCAN
+                            </button>
+
+                            <div class="scanner-hint">
+                                Scan energy is consumed during anomaly detection.
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- LATEST DISCOVERY -->
+                    <section class="panel discovery-panel">
+
+                        <div class="panel-heading">
+                            <div>
+                                <span class="eyebrow">RECENT INTELLIGENCE</span>
+                                <h2>Latest Discovery</h2>
+                            </div>
+
+                            <span class="panel-tag">LIVE FEED</span>
+                        </div>
+
+                        <div id="latest-discovery">
+
+                            <div class="empty-discovery">
+                                <div class="empty-icon">◇</div>
+
+                                <h3>No discoveries yet</h3>
+
+                                <p>
+                                    Initiate a scan to begin investigating
+                                    unidentified cosmic phenomena.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+
+                <!-- RECENT ACTIVITY -->
+                <section class="panel activity-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <span class="eyebrow">SYSTEM RECORDS</span>
+                            <h2>Recent Activity</h2>
+                        </div>
+
+                        <span class="panel-tag">ACTIVITY LOG</span>
+                    </div>
+
+                    <div id="activity-log">
+
+                        <div class="activity-empty">
+                            No recorded activity.
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+
+
+            <!-- ============================== -->
+            <!-- ANOMALY ARCHIVE                 -->
+            <!-- ============================== -->
+
+            <section class="page" id="page-archive">
+
+                <div class="page-heading">
+                    <div>
+                        <span class="eyebrow">RESEARCH DIVISION / 02</span>
+                        <h1>Anomaly Archive</h1>
+                        <p>Catalogue, inspect and classify discovered phenomena.</p>
+                    </div>
+                </div>
+
+
+                <div class="archive-overview">
+
+                    <div class="archive-stat">
+                        <span>CATALOGUED</span>
+                        <strong id="archive-count">0</strong>
+                    </div>
+
+                    <div class="archive-stat">
+                        <span>COLLECTION COMPLETION</span>
+                        <strong id="archive-completion">0%</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="archive-toolbar">
+
+                    <input
+                        type="search"
+                        id="archive-search"
+                        placeholder="Search anomalies..."
+                        autocomplete="off"
+                    >
+
+                    <select id="archive-rarity-filter">
+                        <option value="all">All rarities</option>
+                        <option value="common">Common</option>
+                        <option value="uncommon">Uncommon</option>
+                        <option value="rare">Rare</option>
+                        <option value="epic">Epic</option>
+                        <option value="legendary">Legendary</option>
+                        <option value="mythic">Mythic</option>
+                        <option value="exotic">Exotic</option>
+                    </select>
+
+                    <select id="archive-type-filter">
+                        <option value="all">All categories</option>
+                        <option value="asteroid">Asteroids</option>
+                        <option value="nebula">Nebulae</option>
+                        <option value="black-hole">Black Holes</option>
+                        <option value="supernova">Supernovae</option>
+                        <option value="unknown">Unknown</option>
+                    </select>
+
+                </div>
+
+
+                <div id="archive-grid" class="archive-grid">
+
+                    <div class="archive-empty">
+                        <span>◇</span>
+                        <h3>Archive empty</h3>
+                        <p>Your discoveries will appear here.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ============================== -->
+            <!-- RESEARCH / UPGRADES            -->
+            <!-- ============================== -->
+
+            <section class="page" id="page-upgrades">
+
+                <div class="page-heading">
+                    <div>
+                        <span class="eyebrow">RESEARCH DIVISION / 03</span>
+                        <h1>Research & Development</h1>
+                        <p>Improve observatory equipment and expand research capabilities.</p>
+                    </div>
+                </div>
+
+
+                <div class="upgrade-resources">
+
+                    <div class="resource-card">
+                        <span class="resource-label">AVAILABLE DATA</span>
+                        <span class="resource-value" id="upgrade-data">0</span>
+                    </div>
+
+                </div>
+
+
+                <div id="upgrade-grid" class="upgrade-grid">
+
+                    <!-- Generated upgrade cards -->
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ============================== -->
+            <!-- STATISTICS                     -->
+            <!-- ============================== -->
+
+            <section class="page" id="page-statistics">
+
+                <div class="page-heading">
+                    <div>
+                        <span class="eyebrow">RESEARCH DIVISION / 04</span>
+                        <h1>Research Statistics</h1>
+                        <p>Review your observatory's discoveries and performance.</p>
+                    </div>
+                </div>
+
+
+                <div class="statistics-grid">
+
+                    <article class="resource-card">
+                        <span class="resource-label">TOTAL SCANS</span>
+                        <span class="resource-value" id="stat-total-scans">0</span>
+                    </article>
+
+                    <article class="resource-card">
+                        <span class="resource-label">TOTAL DISCOVERIES</span>
+                        <span class="resource-value" id="stat-total-discoveries">0</span>
+                    </article>
+
+                    <article class="resource-card">
+                        <span class="resource-label">RAREST DISCOVERY</span>
+                        <span class="resource-value stat-text" id="stat-rarest">None</span>
+                    </article>
+
+                    <article class="resource-card">
+                        <span class="resource-label">TOTAL RESEARCH DATA EARNED</span>
+                        <span class="resource-value" id="stat-total-data">0</span>
+                    </article>
+
+                    <article class="resource-card">
+                        <span class="resource-label">MUTATED DISCOVERIES</span>
+                        <span class="resource-value" id="stat-mutations">0</span>
+                    </article>
+
+                    <article class="resource-card">
+                        <span class="resource-label">TIME RESEARCHED</span>
+                        <span class="resource-value stat-text" id="stat-time">0h 0m</span>
+                    </article>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ============================== -->
+            <!-- SYSTEM AUTHENTICATION          -->
+            <!-- ============================== -->
+
+            <section id="system-authentication" class="system-authentication" hidden>
+
+                <div class="auth-container">
+
+                    <div class="auth-header">
+                        <span class="eyebrow">RESTRICTED ACCESS</span>
+                        <h2>System Authentication</h2>
+                        <p>Verify credentials to continue.</p>
+                    </div>
+
+                    <form id="auth-form">
+
+                        <label for="auth-password">
+                            ACCESS CREDENTIAL
+                        </label>
+
+                        <input
+                            type="password"
+                            id="auth-password"
+                            placeholder="Enter access credential"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button type="submit" class="primary-button">
+                            AUTHENTICATE
+                        </button>
+
+                        <p id="auth-error" role="alert"></p>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ============================== -->
+            <!-- RESTRICTED SYSTEM DASHBOARD    -->
+            <!-- ============================== -->
+
+            <section id="system-dashboard" class="page" hidden>
+
+                <div class="page-heading">
+                    <div>
+                        <span class="eyebrow">RESTRICTED SYSTEM INTERFACE</span>
+                        <h1>System Diagnostics</h1>
+                        <p>Internal observatory management interface.</p>
+                    </div>
+
+                    <button id="admin-logout" class="secondary-button">
+                        TERMINATE SESSION
+                    </button>
+                </div>
+
+
+                <div class="statistics-grid">
+
+                    <article class="resource-card">
+                        <span class="resource-label">SYSTEM STATUS</span>
+                        <span class="resource-value">ONLINE</span>
+                    </article>
+
+                    <article class="resource-card">
+                        <span class="resource-label">ARCHIVE RECORDS</span>
+                        <span class="resource-value" id="admin-record-count">0</span>
+                    </article>
+
+                    <article class="resource-card">
+                        <span class="resource-label">ACTIVE SESSION</span>
+                        <span class="resource-value">1</span>
+                    </article>
+
+                </div>
+
+
+                <section class="panel admin-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <span class="eyebrow">INTERNAL OPERATIONS</span>
+                            <h2>Research Controls</h2>
+                        </div>
+                    </div>
+
+                    <div class="admin-controls">
+
+                        <button id="admin-add-data" class="secondary-button">
+                            GENERATE TEST DATA
+                        </button>
+
+                        <button id="admin-clear-activity" class="secondary-button">
+                            CLEAR ACTIVITY LOG
+                        </button>
+
+                        <button id="admin-reset-game" class="danger-button">
+                            RESET GAME DATA
+                        </button>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+        </main>
+
+
+
+        <!-- FOOTER -->
+        <footer id="system-footer">
+
+            <div class="footer-left">
+                ECLIPSE RESEARCH NETWORK
+            </div>
+
+            <div class="footer-center">
+                ANOMALY ARCHIVE
+            </div>
+
+            <div class="footer-right">
+                <span class="status-dot"></span>
+                ALL SYSTEMS NOMINAL
+            </div>
+
+        </footer>
+
+    </div>
+
+
+    <!-- NOTIFICATIONS -->
+    <div id="notification-container" aria-live="polite"></div>
+
+
+    <!-- DISCOVERY DETAIL MODAL -->
+    <div id="discovery-modal" class="modal" hidden>
+
+        <div class="modal-backdrop"></div>
+
+        <div class="modal-content">
+
+            <button
+                id="modal-close"
+                class="modal-close"
+                aria-label="Close discovery details"
+            >
+                ×
+            </button>
+
+            <div id="modal-discovery-content">
+
+                <!-- Discovery details populated by JavaScript -->
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
