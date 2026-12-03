@@ -1362,8 +1362,8 @@ function escapeHTML(value) {
 */
 
 const ADMIN_CONFIG = {
-    salt: "",
-    hash: "",
+    salt: "3xN6IDHmW4lHFTW50Z9fjg==",
+    hash: "Iyl7KHXE/6yQzhvYfk00JD89eI6s3cZAk22a3KbzReQ=",
     iterations: 310000
 };
 
